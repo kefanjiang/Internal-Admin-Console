@@ -1,0 +1,26 @@
+{
+  "name": "cert-admin-console",
+  "version": "1.0.0",
+  "description": "Multi-tenant certificate admin console",
+  "scripts": {
+    "start": "npm install --no-audit --no-fund && npm run build && node server/index.js",
+    "serve": "node server/index.js",
+    "build": "vite build",
+    "dev": "vite",
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "seed:bulk": "node scripts/seed-bulk.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -52,6 +52,21 @@ test(`A6: ${COUNT} East certificates export with search + sort, stable and compl
   console.log(`  export ${expected.length} rows in ${firstMs}ms; list during export ${listMs}ms`);
 });
 
+test('A6: list request succeeds while an export is mid-stream', { timeout: 180000 }, async () => {
+  const res = await fetch(`${t.base}/api/certificates/export.csv?sort=learner`, { headers: { 'X-Actor': ALICE } });
+  assert.equal(res.status, 200);
+  const reader = res.body.getReader();
+  const firstChunk = await reader.read(); // export has started streaming, body not yet consumed
+  assert.equal(firstChunk.done, false);
+  const list = await t.api(ALICE, 'GET', '/api/certificates?sort=learner&page=3');
+  assert.equal(list.status, 200);
+  assert.equal(list.json.items.length, 20);
+  let bytes = firstChunk.value.length, chunksAfterList = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; bytes += value.length; chunksAfterList++; }
+  assert.ok(chunksAfterList > 0, 'export was still streaming when the list returned');
+  console.log(`  list served mid-export; ${chunksAfterList} chunks (${bytes} bytes total) streamed afterwards`);
+});
+
 test('A6: full unfiltered export sorted by issue date', { timeout: 180000 }, async () => {
   const start = Date.now();
   const r = await t.api(ALICE, 'GET', '/api/certificates/export.csv?sort=issue_date&order=desc');
