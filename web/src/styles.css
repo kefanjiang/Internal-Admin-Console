@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background: #f4f5f7; color: #1d2433; }
+.app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+header h1 { font-size: 20px; margin: 0 auto 0 0; }
+.actor { display: flex; gap: 8px; align-items: center; }
+.tenant { color: #4b5565; }
+.card { background: #fff; border: 1px solid #dfe3ea; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin: 0 0 12px; }
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar h2 { margin: 0 auto 0 0; }
+input[type=search] { min-width: 260px; }
+input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #c5ccd6; border-radius: 6px; background: #fff; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.primary { background: #2554c7; border-color: #2554c7; color: #fff; }
+button.danger { background: #c62f2f; border-color: #c62f2f; color: #fff; }
+table { width: 100%; border-collapse: collapse; }
+table.loading { opacity: .5; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #edf0f4; }
+th { font-weight: 600; color: #4b5565; background: #fafbfc; }
+th.sortable { cursor: pointer; user-select: none; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover { background: #f3f6fd; }
+.mono { font-family: ui-monospace, Menlo, monospace; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #e9edf3; }
+.badge.valid, .badge.issued { background: #ddf4e4; color: #17633a; }
+.badge.revoked, .badge.failed { background: #fbe1e1; color: #9b1c1c; }
+.badge.skipped { background: #fff1d6; color: #7a5200; }
+.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.state { padding: 24px; text-align: center; color: #4b5565; }
+.error { color: #b42318; }
+.state.error { background: #fef3f2; border-radius: 6px; }
+.ok { color: #17633a; }
+.muted { color: #6b7380; font-size: 12px; }
+dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0 0 16px; }
+dt { color: #6b7380; }
+dd { margin: 0; }
+.confirm { border: 1px solid #f1b5b5; background: #fff6f6; padding: 12px; border-radius: 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.confirm p { margin: 0 auto 0 0; }
+h3 { font-size: 14px; margin: 20px 0 8px; }
+a { color: #2554c7; }

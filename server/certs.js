@@ -20,7 +20,7 @@ function issueCertificate(db, { tenant, actorId, course, learner, operationId = 
   db.prepare(
     `INSERT INTO audit_events (tenant_id, actor_id, action, certificate_id, operation_id, created_at)
      VALUES (?, ?, 'certificate.issued', ?, ?, ?)`
-  ).run(tenant.id, actorId, id, operationId, new Date().toISOString());
+  ).run(tenant.id, actorId, id, operationId, issuedAt);
   return { id, serial };
 }
 
